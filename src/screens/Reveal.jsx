@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { rpc } from '../services/api.js';
-import Card from '../ui/Card.jsx';
+import Card, { Face } from '../ui/Card.jsx';
 import Icon from '../ui/Icons.jsx';
 import { ROLE } from '../game/rules.js';
 import { CaseList } from './Home.jsx';
@@ -39,9 +39,9 @@ export default function Reveal({ st, act }) {
           <span className="eyebrow">La vérité</span>
           <h2>{s.titre}</h2>
           <p className={'truth-line ' + (s.accuse_responsable ? 'yes' : 'no')}>
-            {accuse?.emoji} {accuse?.nom} était <strong>{s.accuse_responsable ? 'responsable' : 'non responsable'}</strong>.
+            {accuse && <Face caseId={st.case.id} p={accuse} size={44} />} {accuse?.nom} était <strong>{s.accuse_responsable ? 'responsable' : 'non responsable'}</strong>.
           </p>
-          {vrai && !s.accuse_responsable && <p className="truth-line">Le vrai responsable : <strong>{vrai.emoji} {vrai.nom}</strong>.</p>}
+          {vrai && !s.accuse_responsable && <p className="truth-line">Le vrai responsable : <Face caseId={st.case.id} p={vrai} size={44} /> <strong>{vrai.nom}</strong>.</p>}
           <p className={'jury-ok ' + (juryOk ? 'good' : 'bad')}>{juryOk ? 'Le jury a vu juste !' : 'Le jury s\'est trompé… Les avocats ont été convaincants !'}</p>
           <p className="story">{s.histoire}</p>
           {step === 1 && <button className="btn gold wide" onClick={() => setStep(2)}>Les indices décisifs</button>}

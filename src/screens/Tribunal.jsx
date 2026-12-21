@@ -24,7 +24,7 @@ export function CasePanel({ st, open: initialOpen = false }) {
       )}
       <h3 className="sub">Les personnages</h3>
       <div className="portraits">
-        {o.personnages.map(p => <Portrait key={p.id} p={p} accuse={p.id === o.accuse} />)}
+        {o.personnages.map(p => <Portrait key={p.id} p={p} accuse={p.id === o.accuse} caseId={st.case.id} />)}
       </div>
     </section>
   );

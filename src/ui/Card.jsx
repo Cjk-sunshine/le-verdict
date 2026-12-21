@@ -1,4 +1,12 @@
+import { useState } from 'react';
 import Icon from './Icons.jsx';
+
+// Portrait illustré du personnage, avec l'emoji en secours si l'image manque
+export function Face({ caseId, p, size = 54 }) {
+  const [ok, setOk] = useState(true);
+  if (!ok || !caseId) return <span className="face-emoji" style={{ fontSize: size * 0.6 }}>{p.emoji}</span>;
+  return <img className="face" src={`portraits/${caseId}-${p.id}.webp`} alt="" width={size} height={size} loading="lazy" onError={() => setOk(false)} />;
+}
 
 export const CATEGORY = {
   preuve: { label: 'Preuve', icon: 'preuve' },
@@ -54,10 +62,10 @@ export default function Card({ card, selected, onClick, children, compact, showS
   );
 }
 
-export function Portrait({ p, accuse }) {
+export function Portrait({ p, accuse, caseId }) {
   return (
     <article className={'portrait' + (accuse ? ' accuse' : '')}>
-      <div className="medal" aria-hidden="true">{p.emoji}</div>
+      <div className="medal" aria-hidden="true"><Face caseId={caseId} p={p} size={76} /></div>
       <div>
         <h3>{p.nom}{accuse && <span className="tag-accuse">Accusé</span>}{!accuse && p.suspect && <span className="tag-suspect">Suspect</span>}</h3>
         <div className="qui">{p.qui}</div>

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Confirm } from '../ui/bits.jsx';
 import Icon from '../ui/Icons.jsx';
+import { Face } from '../ui/Card.jsx';
 
 function Ballot({ st, onSubmit, submitLabel, intro, confirmLabel = 'Déposer dans l\'urne' }) {
   const o = st.ouverture;
@@ -23,7 +24,7 @@ function Ballot({ st, onSubmit, submitLabel, intro, confirmLabel = 'Déposer dan
           <div className="suspect-pick">
             {suspects.map(p => (
               <button key={p.id} className={'suspect-btn' + (coupable === p.id ? ' on' : '')} onClick={() => setCoupable(coupable === p.id ? '' : p.id)}>
-                <span>{p.emoji}</span>{p.nom}
+                <Face caseId={st.case.id} p={p} size={64} />{p.nom}
               </button>
             ))}
           </div>

@@ -207,7 +207,7 @@ textarea:focus, input:focus, select:focus { border-color: var(--gold); outline: 
 .portraits { display: grid; gap: 10px; }
 .portrait { display: flex; gap: 12px; align-items: flex-start; padding: 10px; border-radius: 12px; background: #fffdf6; border: 1px solid var(--paper-line); }
 .portrait.accuse { border: 2px solid var(--c-suspect); background: #eef3fa; }
-.medal { flex: none; width: 54px; height: 54px; display: grid; place-items: center; font-size: 2rem; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff8e1, #e9d39a); box-shadow: inset 0 0 0 3px var(--gold), 0 2px 6px rgba(0, 0, 0, .15); }
+.medal { flex: none; width: 76px; height: 76px; overflow: hidden; display: grid; place-items: center; font-size: 2rem; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff8e1, #e9d39a); box-shadow: inset 0 0 0 3px var(--gold), 0 2px 6px rgba(0, 0, 0, .15); }
 .portrait h3 { font-family: var(--serif); font-size: 1rem; margin: 0; color: var(--night-2); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .portrait .qui { font-size: .85rem; font-weight: 700; color: var(--gold-ink); }
 .portrait p { margin: 4px 0 0; font-size: .92rem; color: var(--ink-2); }
@@ -310,3 +310,9 @@ input[type=range] { width: 100%; accent-color: var(--gold); }
 .spinner { width: 34px; height: 34px; border-radius: 50%; border: 4px solid rgba(230, 199, 104, .25); border-top-color: var(--gold-2); animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .icon { flex: none; vertical-align: middle; }
+
+.face { display: block; border-radius: 50%; object-fit: cover; }
+.medal .face { width: 100%; height: 100%; }
+.face-emoji { line-height: 1; }
+.suspect-btn .face { margin-bottom: 4px; }
+.truth-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
