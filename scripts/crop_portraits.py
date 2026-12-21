@@ -1,10 +1,13 @@
 import cv2, numpy as np, sys, os
 NAMES = {'001': ['biscotte','jules','marc','mamie','leo','karim'],
          '002': ['ines','noah','bernard','zoe','lucas','diallo'],
-         '003': ['theo','gaspard','helene','fabre','armand','chen']}
+         '003': ['theo','gaspard','helene','fabre','armand','chen'],
+         '004': ['gerard','manon','dupuis','flocon','sami','elodie']}
+import os.path
 src, out = sys.argv[1], sys.argv[2]
 os.makedirs(out, exist_ok=True)
 for case, names in NAMES.items():
+    if len(sys.argv) > 3 and case not in sys.argv[3:]: continue
     im = cv2.imread(f'{src}/{case}.jpg')
     h, w = im.shape[:2]
     hsv = cv2.cvtColor(im, cv2.COLOR_BGR2HSV)
