@@ -5,7 +5,7 @@ import Icon from './Icons.jsx';
 export function Face({ caseId, p, size = 54 }) {
   const [ok, setOk] = useState(true);
   if (!ok || !caseId) return <span className="face-emoji" style={{ fontSize: size * 0.6 }}>{p.emoji}</span>;
-  return <img className="face" src={`portraits/${caseId}-${p.id}.webp?v=2`} alt="" width={size} height={size} loading="lazy" onError={() => setOk(false)} />;
+  return <img className="face" src={`portraits/${caseId}-${p.id}.webp?v=3`} alt="" width={size} height={size} loading="lazy" onError={() => setOk(false)} />;
 }
 
 export const CATEGORY = {
