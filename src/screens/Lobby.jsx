@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import QRCode from 'qrcode';
 import { rpc } from '../services/api.js';
 import { ROLE, NIVEAU } from '../game/rules.js';
-import { Avatar, Confirm } from '../ui/bits.jsx';
+import { Avatar, Confirm, OptionalImg } from '../ui/bits.jsx';
 import { CaseList } from './Home.jsx';
 
 const ROLE_OPTIONS = [['', 'Rôle ?'], ['juge', 'Juge'], ['accusation', 'Accusation'], ['defense', 'Défense'], ['jure', 'Juré']];
@@ -64,6 +64,7 @@ export default function Lobby({ st, act, onLeave }) {
           </div>
           {me.is_host && <button className="btn small" onClick={() => setPickCase(v => !v)}>{pickCase ? 'Fermer' : 'Changer'}</button>}
         </div>
+        <OptionalImg className="lobby-cover" src={`covers/${st.case.id}.webp?v=1`} />
         <p className="muted">{st.case.pitch}</p>
         {pickCase && cases && <CaseList cases={cases} value={st.case.id} onChange={id => { act('host_set_case', { p_case: id }); setPickCase(false); }} />}
       </section>

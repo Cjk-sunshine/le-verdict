@@ -3,7 +3,7 @@ import { rpc, messageFor } from '../services/api.js';
 import { saveSession } from '../services/session.js';
 import { AVATARS } from '../game/avatars.js';
 import { NIVEAU } from '../game/rules.js';
-import { Brand, Busy } from '../ui/bits.jsx';
+import { Brand, Busy, OptionalImg } from '../ui/bits.jsx';
 import Icon from '../ui/Icons.jsx';
 import Rules from './Rules.jsx';
 
@@ -24,6 +24,7 @@ export function CaseList({ cases, value, onChange }) {
       {cases.map(c => (
         <button key={c.id} type="button" className={'case-item lvl-' + c.niveau + (value === c.id ? ' on' : '')}
           onClick={() => onChange(c.id)}>
+          <OptionalImg className="case-cover" src={`covers/${c.id}.webp?v=1`} />
           <span className="case-no">Affaire {c.id}</span>
           <strong>{c.titre}</strong>
           <span className="case-pitch">{c.pitch}</span>
@@ -75,6 +76,7 @@ export default function Home({ onJoined, resume, initialCode }) {
   return (
     <main className="home">
       <section className="hero">
+        <OptionalImg className="hero-img" src="accueil.webp?v=1" />
         <Brand />
         <p className="hero-text">Un procès, des secrets, un verdict. Chaque joueur devient juge, avocat ou juré sur son propre téléphone.</p>
       </section>

@@ -90,3 +90,10 @@ export function Brand({ small }) {
     </div>
   );
 }
+
+// Image facultative : disparaît sans laisser de trou si le fichier n'existe pas encore
+export function OptionalImg({ src, alt = '', className }) {
+  const [ok, setOk] = useState(true);
+  if (!ok) return null;
+  return <img className={className} src={src} alt={alt} loading="lazy" onError={() => setOk(false)} />;
+}

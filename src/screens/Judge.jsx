@@ -108,6 +108,7 @@ export default function Judge({ st, act, now }) {
       <section className="panel next">
         <button className="btn gold wide" onClick={() => needConfirm ? setConfirm(true) : act('judge_next_phase')}>{nextLabel}</button>
       </section>
+      <p className="recovery center-note">Ton code de reprise : <strong>{st.me.recovery}</strong> (salle {st.room.code}).</p>
       {confirm && <Confirm text={confirmText} yes="Continuer" onNo={() => setConfirm(false)}
         onYes={async () => { setConfirm(false); await act('judge_next_phase'); }} />}
     </div>

@@ -90,6 +90,7 @@ export function Aide({ st }) {
         <h2>Conseils</h2>
         <ul className="tips">{(ROLE_TIPS[st.me.role] || []).map(t => <li key={t}>{t}</li>)}</ul>
       </section>
+      <p className="recovery center-note">Ton code de reprise : <strong>{st.me.recovery}</strong> (salle {st.room.code}). Il te permet de retrouver ta place sur un autre téléphone.</p>
     </div>
   );
 }
