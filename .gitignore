@@ -1,0 +1,5 @@
+node_modules/
+dist/
+# Les affaires et leurs solutions ne sont JAMAIS publiées dans le dépôt
+affaires/
+*.local
