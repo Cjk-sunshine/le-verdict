@@ -342,7 +342,7 @@ begin
   on conflict do nothing;
   if found then
     perform verdict.add_log(r.id, 'piece', format('%s dépose : « %s »',
-            initcap(verdict.role_label(me.role)), c.titre));
+            upper(left(verdict.role_label(me.role), 1)) || substr(verdict.role_label(me.role), 2), c.titre));
   end if;
   perform verdict.bump(r.id);
 end $$;

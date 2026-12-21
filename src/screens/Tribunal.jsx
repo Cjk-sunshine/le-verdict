@@ -52,7 +52,7 @@ export default function Tribunal({ st, act }) {
 
   return (
     <div className="view">
-      <CasePanel st={st} open={phase === 'ouverture'} />
+      <CasePanel key={phase === 'ouverture' ? 'ouvert' : 'replie'} st={st} open={phase === 'ouverture'} />
 
       <section className="panel">
         <div className="row-between">

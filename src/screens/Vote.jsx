@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Confirm } from '../ui/bits.jsx';
 import Icon from '../ui/Icons.jsx';
 
-function Ballot({ st, onSubmit, submitLabel, intro }) {
+function Ballot({ st, onSubmit, submitLabel, intro, confirmLabel = 'Déposer dans l\'urne' }) {
   const o = st.ouverture;
   const [verdict, setVerdict] = useState(null);
   const [coupable, setCoupable] = useState('');
@@ -31,7 +31,7 @@ function Ballot({ st, onSubmit, submitLabel, intro }) {
       )}
       <button className="btn gold wide" disabled={verdict === null} onClick={() => setAsk(true)}>{submitLabel}</button>
       {ask && <Confirm text={`Ton choix : « ${verdict ? 'Responsable' : 'Non responsable'} »${coupable ? `, et selon toi, c'est ${suspects.find(s => s.id === coupable)?.nom}` : ''}. Impossible de changer ensuite. On y va ?`}
-        yes="Déposer dans l'urne" onNo={() => setAsk(false)} onYes={() => { setAsk(false); onSubmit(verdict, coupable); }} />}
+        yes={confirmLabel} onNo={() => setAsk(false)} onYes={() => { setAsk(false); onSubmit(verdict, coupable); }} />}
     </>
   );
 }
@@ -49,7 +49,7 @@ export function Prediction({ st, act }) {
   return (
     <section className="panel">
       <h2>Ta prédiction scellée</h2>
-      <Ballot st={st} submitLabel="Sceller ma prédiction"
+      <Ballot st={st} submitLabel="Sceller ma prédiction" confirmLabel="Sceller"
         intro={<p className="muted">Qu'a vraiment fait l'accusé ? Personne ne verra ta réponse avant la révélation.</p>}
         onSubmit={(verdict, coupable) => act('judge_predict', { p_verdict: verdict, p_coupable: coupable })} />
     </section>
