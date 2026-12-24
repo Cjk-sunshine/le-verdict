@@ -19,10 +19,10 @@ function Room({ session, onLeave }) {
   useWakeLock(!!st && st.room.phase !== 'salon');
   if (!st) return <Busy label="Connexion à la salle…" />;
   // Pour éviter la cacophonie : dans le salon seul l'organisateur a la musique,
-  // et pendant le procès seul le juge.
+  // et pendant le procès et la révélation seul le juge.
   const phase = st.room.phase;
   const track = phase === 'salon' ? (st.me.is_host ? 'intro' : null)
-    : phase !== 'revelation' && st.me.role === 'juge' ? 'proces' : null;
+    : st.me.role !== 'juge' ? null : phase === 'revelation' ? 'victoire' : 'proces';
   return (
     <>
       <Music track={track} />

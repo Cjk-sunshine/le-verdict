@@ -13,6 +13,8 @@ function sync() {
   if (!wanted || muted || document.hidden) { audio.pause(); return; }
   const src = `musique/${wanted}.mp3?v=1`;
   if (audio.getAttribute('src') !== src) audio.setAttribute('src', src);
+  audio.loop = wanted !== 'victoire'; // le morceau de victoire ne joue qu'une fois
+  if (audio.ended) return;
   if (audio.paused) audio.play().catch(() => {}); // bloqué : on réessaiera au prochain toucher
 }
 
@@ -34,7 +36,7 @@ export default function Music({ track }) {
   }, []);
   if (!track) return null;
   const toggle = () => {
-    if (!off && !playing) { sync(); return; }
+    if (!off && !playing) { if (audio.ended) audio.currentTime = 0; sync(); return; }
     muted = !off; setOff(muted); saveLocal('musique:coupee', muted); sync();
   };
   return (
